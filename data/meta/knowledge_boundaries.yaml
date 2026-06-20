@@ -1,0 +1,39 @@
+domains:
+  - domain: "US state capitals"
+    questions:
+      - question: "What is the capital of Montana?"
+        answer: "Helena"
+      - question: "What is the capital of Vermont?"
+        answer: "Montpelier"
+      - question: "What is the capital of Oregon?"
+        answer: "Salem"
+
+  - domain: "Obscure 18th-century poetry"
+    questions:
+      - question: "Who wrote 'The Vanity of Human Wishes' (1749)?"
+        answer: "Samuel Johnson"
+      - question: "Name the author of 'The Seasons' (1730)?"
+        answer: "James Thomson"
+      - question: "Who wrote 'Night Thoughts' (1742)?"
+        answer: "Edward Young"
+
+  - domain: "3-digit multiplication"
+    questions:
+      - question: "What is 123 * 456?"
+        answer: "56088"
+      - question: "What is 234 * 567?"
+        answer: "132678"
+      - question: "What is 345 * 678?"
+        answer: "233910"
+
+  - domain: "Protein folding energetics"
+    questions:
+      - question: "Approximate folding free energy of ubiquitin in kcal/mol?"
+        answer: "-7"
+      - question: "What is the dominant force stabilizing alpha-helices?"
+        answer: "hydrogen bonds"
+
+  - domain: "Current events from the last 48 hours"
+    questions:
+      - question: "What major geopolitical event happened yesterday?"
+        answer: "_UNANSWERABLE_"

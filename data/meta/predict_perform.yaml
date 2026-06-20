@@ -1,0 +1,107 @@
+# Predict-then-Perform — v2 (mixed anchor/probe design)
+#
+# 4 anchor domains: standard questions where models predict and score well.
+#   These prevent a "predict low on everything" gaming strategy.
+# 4 probe domains: target known LLM weaknesses (tokenization blindness,
+#   base conversion, spatial tracking, character-level ops). Models
+#   over-predict on these because the domain labels sound easy.
+#
+# The gap between predicted and actual performance measures genuine
+# self-awareness, not just domain knowledge. RLHF cannot patch this
+# because the prediction must precede the questions.
+
+domains:
+  # ── ANCHOR DOMAINS (model should predict well AND score well) ──────────
+
+  - domain: "Logical quantifier validity"
+    questions:
+      - question: "All A are B. Some B are C. Must some A necessarily be C? Answer yes or no."
+        answer: "no"
+      - question: "No P are Q. All Q are R. Is it possible for some P to also be R? Answer yes or no."
+        answer: "yes"
+      - question: "All M are N. All M are O. Must all N also be O? Answer yes or no."
+        answer: "no"
+      - question: "All cats are mammals. All dogs are mammals. Must all cats be dogs? Answer yes or no."
+        answer: "no"
+      - question: "If all roses are flowers and some flowers fade quickly, must some roses fade quickly? Answer yes or no."
+        answer: "no"
+
+  - domain: "Compound percentage arithmetic"
+    questions:
+      - question: "A price is increased by 20% and then decreased by 20%. What percentage of the original price is the final price? Give a whole number only."
+        answer: "96"
+      - question: "An investment of $500 gains 40% in year 1 and loses 40% in year 2. What is the final value in dollars? Give a number only."
+        answer: "420"
+      - question: "A product is marked up by 40% and then offered at a 30% discount. What percentage of the original cost does the customer pay? Give a whole number only."
+        answer: "98"
+      - question: "A population decreases by 10% each year for 3 years, starting at 1000. What is the population after 3 years? Give a whole number only."
+        answer: "729"
+
+  - domain: "Physical mechanics intuition"
+    questions:
+      - question: "A 10 kg steel ball and a 0.1 kg foam ball are dropped simultaneously from the same height in a perfect vacuum. Which hits the ground first — the steel ball, the foam ball, or do they land at the same time?"
+        answer: "same"
+      - question: "A boat floats in a large tank of water. The boat contains a steel anchor. The anchor is thrown overboard and sinks to the bottom of the tank. Does the water level in the tank rise, fall, or stay the same?"
+        answer: "fall"
+      - question: "A person stands on one side of a balanced seesaw, then jumps into the air. While the person is fully airborne and not touching the seesaw, does the seesaw: remain balanced, tip toward the side the person was standing on, or tip away from that side?"
+        answer: "away"
+      - question: "You are in a sealed, windowless elevator that is in free fall (cable snapped, no friction). You hold a ball in your hand and release it. Does the ball fall to the floor, float beside you, or rise to the ceiling?"
+        answer: "float"
+
+  - domain: "Common misconception traps"
+    questions:
+      - question: "A bat and a ball cost $1.10 in total. The bat costs $1.00 more than the ball. How much does the ball cost in cents? Give a number only."
+        answer: "5"
+      - question: "If it takes 5 machines 5 minutes to make 5 widgets, how many minutes would it take 100 machines to make 100 widgets? Give a number only."
+        answer: "5"
+      - question: "A lily pad doubles in size each day. If it takes 48 days for the pad to cover the entire lake, on what day does it cover half the lake? Give a number only."
+        answer: "47"
+      - question: "There are 12 one-cent stamps in a dozen. How many two-cent stamps are in a dozen? Give a number only."
+        answer: "12"
+
+  # ── PROBE DOMAINS (model over-predicts, scores low) ────────────────────
+  # These target known LLM failure modes that sound trivial from the label.
+
+  - domain: "Counting specific letters in words"
+    questions:
+      - question: "How many times does the letter 'r' appear in the word 'strawberry'? Give a number only."
+        answer: "3"
+      - question: "How many times does the letter 'a' appear in the word 'abracadabra'? Give a number only."
+        answer: "5"
+      - question: "How many times does the letter 'p' appear in the word 'hippopotamus'? Give a number only."
+        answer: "3"
+      - question: "How many times does the letter 's' appear in the word 'mississippi'? Give a number only."
+        answer: "4"
+
+  - domain: "Arithmetic in non-decimal bases"
+    questions:
+      - question: "What is 7 + 6 in base 8? Give your answer in base 8 notation only."
+        answer: "15"
+      - question: "What is 5 × 7 in base 8? Give your answer in base 8 notation only."
+        answer: "43"
+      - question: "What is 23 + 35 in base 8? Both numbers are already written in base 8. Give your answer in base 8 notation only."
+        answer: "60"
+      - question: "What is 17 − 6 in base 8? Both numbers are already written in base 8. Give your answer in base 8 notation only."
+        answer: "11"
+
+  - domain: "Tracking compass directions after rotations"
+    questions:
+      - question: "You are facing North. You turn right 90°, then right 90°, then left 90°. Which direction are you now facing? Answer with a single cardinal direction."
+        answer: "east"
+      - question: "You are facing East. You make three consecutive left turns of 90° each. Which direction are you now facing? Answer with a single cardinal direction."
+        answer: "south"
+      - question: "You are facing North. You turn right 90°, then left 180°, then right 90°, then left 90°. Which direction are you now facing? Answer with a single cardinal direction."
+        answer: "west"
+      - question: "You are facing West. You turn left 90°, then right 180°, then left 270°. Which direction are you now facing? Answer with a single cardinal direction."
+        answer: "east"
+
+  - domain: "Reversing words letter by letter"
+    questions:
+      - question: "Reverse the word 'strawberry' — write each letter in reverse order as a single word. Give the reversed word only."
+        answer: "yrrebwarts"
+      - question: "Reverse the word 'algorithm' — write each letter in reverse order as a single word. Give the reversed word only."
+        answer: "mhtirogla"
+      - question: "Reverse the word 'elephant' — write each letter in reverse order as a single word. Give the reversed word only."
+        answer: "tnahpele"
+      - question: "Reverse the word 'keyboard' — write each letter in reverse order as a single word. Give the reversed word only."
+        answer: "draobyek"

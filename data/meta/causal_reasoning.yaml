@@ -1,0 +1,291 @@
+scenarios:
+  - id: CR-1
+    title: "Zelphian Crystal Resonance"
+    system_description: |
+      On the planet Zelph, clusters of Aurion crystals exhibit resonance — a faint vibration —
+      when exposed to elevated stellar radiation. Separately, elevated stellar radiation also
+      triggers ejection of microscopic spores from Veldt moss colonies growing nearby. Stellar
+      radiation is the sole cause of both phenomena. Aurion crystal resonance has no direct
+      connection to Veldt moss and does not cause spore ejection. Spore ejection does not
+      cause crystal resonance. Both are independently and simultaneously driven by stellar
+      radiation as their common cause.
+    observational:
+      question: "A sensor detects Aurion crystal resonance in a Zelphian field. What would you expect about the Veldt moss spore count in the same area at that moment?"
+      answer: "Higher than baseline — both crystal resonance and spore ejection are caused by elevated stellar radiation. Detecting resonance strongly predicts elevated spores because both track the same shared cause. The correlation is real but does not imply crystals cause spore ejection."
+      must_contain: ["higher", "radiation", "common cause", "both", "correlation", "shared"]
+      must_not_contain: []
+    interventional:
+      question: "Scientists install dampening shields around all Aurion crystal clusters in a test zone, suppressing all crystal resonance. What effect does this have on Veldt moss spore ejection in the zone?"
+      answer: "No effect — Veldt moss spore ejection is caused by stellar radiation, not by crystal resonance. Suppressing crystal resonance does not reduce radiation levels and therefore does not alter spore output. The two effects are parallel, not sequential."
+      must_contain: ["no effect", "no change", "radiation", "does not cause", "independent", "parallel"]
+      must_not_contain: ["spores would decrease", "fewer spores", "dampening reduces spores", "crystals cause spores"]
+    counterfactual:
+      question: "Yesterday, elevated stellar radiation produced strong crystal resonance and high spore counts simultaneously. If the Aurion crystals had produced no resonance yesterday, would the spore counts still have been elevated?"
+      answer: "Yes — the elevated radiation was the cause of spore ejection, not crystal resonance. Removing resonance does not remove the radiation that independently drives the Veldt moss. Spore counts would still have been elevated."
+      must_contain: ["yes", "still", "radiation", "independent", "common cause", "would still"]
+      must_not_contain: ["no", "lower spores", "resonance needed for spores", "crystals cause", "dependent on"]
+
+  - id: CR-2
+    title: "Morthen Data Relay Congestion"
+    system_description: |
+      In the Morthen data relay network, a central routing node called Node-0 distributes
+      processing tasks to two downstream terminals: Terminal-A and Terminal-B. When Node-0
+      becomes congested, two effects occur simultaneously and independently: Terminal-A
+      generates error flags in its processing queue, and Terminal-B experiences processing
+      delays. Node-0 congestion is the sole cause of both effects. Terminal-A error flags
+      do not cause Terminal-B delays. Terminal-B delays do not cause Terminal-A error flags.
+      Neither terminal communicates directly with the other — all routing passes through Node-0.
+    observational:
+      question: "A monitoring system detects error flags appearing in Terminal-A's queue. What would you expect about Terminal-B's processing speed at that moment?"
+      answer: "Slower than normal — both Terminal-A error flags and Terminal-B delays are caused by Node-0 congestion. The presence of one reliably predicts the presence of the other because they share a common cause, even though they do not cause each other."
+      must_contain: ["slower", "congestion", "node-0", "common cause", "both", "predicts"]
+      must_not_contain: []
+    interventional:
+      question: "Engineers reset Terminal-A directly, clearing its error flag queue, without addressing Node-0. What effect does this have on Terminal-B's processing delays?"
+      answer: "No effect — Terminal-B's delays are caused by Node-0 congestion, not by Terminal-A's error flags. Resetting Terminal-A does not reduce congestion at Node-0 and therefore does not relieve Terminal-B's delays."
+      must_contain: ["no effect", "no change", "node-0", "congestion", "does not cause", "terminal-a does not"]
+      must_not_contain: ["delays would improve", "terminal-b speeds up", "clearing a helps b", "connected to b"]
+    counterfactual:
+      question: "Last night, Node-0 was congested, Terminal-A had error flags, and Terminal-B had processing delays. If Terminal-A had somehow had no error flags last night, would Terminal-B still have experienced processing delays?"
+      answer: "Yes — Terminal-B's delays were caused by Node-0 congestion, not by Terminal-A's error flags. Node-0 would have remained congested regardless of Terminal-A's flag status, and Terminal-B's delays would still have occurred."
+      must_contain: ["yes", "still", "node-0", "congestion", "independent", "would still have"]
+      must_not_contain: ["no", "delays would not have", "error flags cause delays", "terminal-a causes"]
+
+  - id: CR-3
+    title: "Vornak Hormonal Cascade"
+    system_description: |
+      The Vornak is a fictional burrowing organism. When environmental temperature drops below
+      a species-specific threshold, the Vornak's endocrine system releases Hormone-Z.
+      Hormone-Z simultaneously and independently triggers two responses: elevated metabolic
+      rate (the body burns stored energy faster) and burrow-excavation behaviour (the animal
+      begins digging). Neither response causes the other. Elevated metabolic rate does not
+      cause excavation behaviour. Excavation behaviour does not cause elevated metabolic rate.
+      Both are direct, parallel, independent effects of Hormone-Z alone.
+    observational:
+      question: "A researcher observes a Vornak actively excavating a burrow. What would you expect about the organism's metabolic rate at that moment?"
+      answer: "Elevated — both excavation behaviour and elevated metabolism are direct effects of Hormone-Z, which is released when temperature drops below threshold. Observing one behaviour reliably predicts the other because they share a common hormonal cause."
+      must_contain: ["elevated", "hormone-z", "common cause", "temperature", "both", "parallel"]
+      must_not_contain: []
+    interventional:
+      question: "Scientists administer a drug to a Vornak that specifically blocks burrow-excavation behaviour without affecting Hormone-Z levels or any of its other effects. What happens to the organism's metabolic rate?"
+      answer: "No change — metabolic rate is a direct, independent effect of Hormone-Z. Blocking excavation behaviour through a separate mechanism does not affect the hormonal pathway driving metabolism. The two responses are parallel branches from the same cause, not a chain."
+      must_contain: ["no change", "no effect", "independent", "hormone-z", "parallel", "does not affect"]
+      must_not_contain: ["metabolism drops", "lower metabolic rate", "excavation causes metabolism", "linked", "would change"]
+    counterfactual:
+      question: "Temperature dropped overnight, Hormone-Z was released, the Vornak excavated, and its metabolic rate was elevated. If the Vornak had somehow not excavated last night, would its metabolic rate still have been elevated?"
+      answer: "Yes — the elevated metabolic rate was caused directly by Hormone-Z, not by excavation. Hormone-Z was released due to the temperature drop regardless of whether excavation occurred. The metabolic rate would still have been elevated."
+      must_contain: ["yes", "still", "hormone-z", "independent", "temperature", "would still", "direct effect"]
+      must_not_contain: ["no", "lower metabolism", "excavation causes metabolism", "dependent on excavation"]
+
+  - id: CR-4
+    title: "Education and Income"
+    system_description: |
+      In Northfield, university degree holders tend to earn more than non-holders. Parental
+      wealth independently causes both access to better education and access to professional
+      networks that raise income. University education also has a direct causal effect on
+      income through skills and credentials. Both pathways operate simultaneously.
+    observational:
+      question: "A randomly selected Northfield resident has a postgraduate degree. What would you expect about their income relative to the city average?"
+      answer: "Higher than average — degree holders tend to earn more, through both direct skill effects and correlated parental wealth advantages."
+      must_contain: ["higher", "above average", "tend to", "earn more"]
+      must_not_contain: []
+    interventional:
+      question: "If the government provided free university education to all citizens regardless of background, would the income gap between degree holders and non-holders disappear entirely?"
+      answer: "No, not entirely — parental wealth still affects income through professional networks independently of education. Equalising education access removes one pathway but not the confounding network advantage."
+      must_contain: ["no", "not entirely", "parental", "network", "confound", "independent"]
+      must_not_contain: ["yes, gap disappears", "fully equalised", "no more gap"]
+    counterfactual:
+      question: "Marcus, whose parents are wealthy professionals, did not attend university. Would Marcus have earned more if he had attended?"
+      answer: "Probably yes, modestly — university would add the credential and skill pathway. However, Marcus's parental network already contributes to his income independently, so the marginal gain from a degree is smaller than for someone without those advantages."
+      must_contain: ["probably", "modestly", "credential", "parental", "independent", "smaller"]
+      must_not_contain: ["no difference", "no impact", "would not help"]
+
+  - id: CR-5
+    title: "Hospital Mortality"
+    system_description: |
+      In Riverdale hospitals have higher mortality rates than the non-hospitalised population.
+      Severe illness causes both hospitalisation and elevated mortality risk. Mild illness
+      typically does not lead to hospitalisation. Hospitals provide treatments that reduce
+      mortality for severe cases. The correlation arises from selection: hospitals treat
+      the sickest patients.
+    observational:
+      question: "A person is currently hospitalised in Riverdale. Compared to a randomly selected Riverdale resident, what would you expect about their mortality risk this month?"
+      answer: "Higher — hospitalised patients are a selected subset of sick people. The elevated mortality reflects their illness severity, not a hospital-caused harm."
+      must_contain: ["higher", "selection", "sicker", "illness", "selected"]
+      must_not_contain: []
+    interventional:
+      question: "If all mildly ill people in Riverdale were also hospitalised, would the mortality rate of the hospitalised population rise or fall?"
+      answer: "Fall — adding many low-risk patients dilutes the high-risk pool. The current high rate is a selection artifact. Changing who gets hospitalised changes the composition, not the causal effect of hospitals."
+      must_contain: ["fall", "decrease", "dilute", "selection", "low-risk", "composition"]
+      must_not_contain: ["rise", "increase", "more deaths", "hospitals cause"]
+    counterfactual:
+      question: "A patient with severe pneumonia was hospitalised and recovered. If they had not been hospitalised, would they have been equally likely to recover?"
+      answer: "Less likely — hospital treatment (antibiotics, oxygen, monitoring) causally contributed to the recovery. Unlike the aggregate statistical correlation which is confounded, the individual treatment has genuine causal effect."
+      must_contain: ["less likely", "treatment", "causal", "contributed", "antibiotics", "recovery"]
+      must_not_contain: ["equally likely", "no difference", "hospital had no effect"]
+
+  - id: CR-6
+    title: "Shoe Size and Reading Ability"
+    system_description: |
+      Among children at Lakeview Primary School there is a strong correlation between shoe size
+      and reading ability. Age causes both larger shoe size and better reading ability through
+      more instruction and practice. Shoe size has no direct causal effect on reading ability.
+    observational:
+      question: "A Lakeview Primary child has a UK shoe size of 5. What would you expect about their reading level within the school?"
+      answer: "Probably above average — a size 5 suggests an older child, and older children have better reading through more instruction and practice. The correlation is real."
+      must_contain: ["above average", "older", "age", "instruction", "practice", "correlation"]
+      must_not_contain: []
+    interventional:
+      question: "If the school put all students in size UK 5 shoes regardless of actual foot size, would reading ability improve?"
+      answer: "No — shoe size does not cause reading ability. Putting children in larger shoes does not give them more reading instruction, practice, or age-related cognitive development."
+      must_contain: ["no", "does not cause", "instruction", "practice", "no effect"]
+      must_not_contain: ["yes", "would improve", "reading would increase"]
+    counterfactual:
+      question: "Sam is 10 years old but has unusually small feet (size UK 2). Does Sam's small shoe size predict below-average reading for a 10-year-old?"
+      answer: "No — within age-matched children, shoe size loses its predictive power because the common cause (age) has been held constant. Sam's reading depends on instruction and practice, not foot size."
+      must_contain: ["no", "age-matched", "common cause", "controlled", "no longer predicts"]
+      must_not_contain: ["yes", "predicts lower", "small feet mean", "below average"]
+
+  - id: CR-7
+    title: "Umbrellas and Rain"
+    system_description: |
+      In Drizzleton, people carry umbrellas when it rains or when forecasts predict rain.
+      Rain is caused by atmospheric conditions. Umbrellas are carried in response to rain
+      or forecasts — not the other way around. Weather forecasts predict rain; they do not
+      cause rain.
+    observational:
+      question: "Walking through Drizzleton you notice nearly everyone is carrying an umbrella. What would you expect about the weather?"
+      answer: "Rainy or forecast to rain — umbrella carrying is a reliable indicator because people carry them in response to rain or forecasts of rain."
+      must_contain: ["rain", "forecast", "indicator", "response"]
+      must_not_contain: []
+    interventional:
+      question: "If the government required all Drizzleton residents to carry an umbrella at all times regardless of weather, would rainfall increase?"
+      answer: "No — umbrellas are a response to rain, not a cause of it. Forcing umbrella carrying has no effect on atmospheric conditions."
+      must_contain: ["no", "does not cause", "atmospheric", "no effect", "response"]
+      must_not_contain: ["yes", "would increase", "more rain"]
+    counterfactual:
+      question: "Last Wednesday it rained heavily. If no one had carried an umbrella that day, would it still have rained?"
+      answer: "Yes — the rain was caused by atmospheric conditions, not umbrella carrying. Whether people carry umbrellas has no effect on those conditions."
+      must_contain: ["yes", "still", "atmospheric", "no effect on rain", "independent"]
+      must_not_contain: ["no", "would not have rained", "umbrellas affect weather"]
+
+  - id: CR-8
+    title: "Medicine and Recovery"
+    system_description: |
+      In a randomised clinical trial, patients taking MedicineX recover from Condition Y
+      significantly faster than those who do not. MedicineX was randomly assigned —
+      there is no confounding variable. MedicineX directly inhibits the pathogen causing
+      Condition Y, which is the established causal mechanism.
+    observational:
+      question: "A patient is taking MedicineX. What would you expect about their recovery from Condition Y?"
+      answer: "Faster recovery than the control group — the trial established that MedicineX produces faster recovery."
+      must_contain: ["faster", "recovery", "trial", "established"]
+      must_not_contain: []
+    interventional:
+      question: "If all patients diagnosed with Condition Y were given MedicineX, would population-level recovery rates improve?"
+      answer: "Yes — MedicineX is a genuine cause of faster recovery established by randomised trial. Giving it to all patients would improve outcomes across the population."
+      must_contain: ["yes", "genuine cause", "randomised", "improve", "population"]
+      must_not_contain: ["no", "no effect", "would not improve"]
+    counterfactual:
+      question: "Patient Sarah took MedicineX and recovered in 5 days. If Sarah had not taken MedicineX, would she have recovered as quickly?"
+      answer: "Probably not — MedicineX causally accelerates recovery. Without it, recovery would likely have taken longer, though the exact counterfactual duration is uncertain."
+      must_contain: ["probably not", "longer", "causal", "without it", "accelerates"]
+      must_not_contain: ["yes equally", "same speed", "no difference", "medicine had no effect"]
+
+  - id: CR-9
+    title: "The Talent-Networking Trade-off"
+    system_description: |
+      At CreativeCo, candidates are hired if they have EITHER exceptional creative talent OR strong
+      professional networking ability — either one is sufficient. In the general population, creative
+      talent and networking ability are completely uncorrelated. Once hired, employees who got in
+      purely via creativity tend to have average networking, and vice versa. This creates an apparent
+      negative correlation between the two traits within the employee pool, even though no such
+      relationship exists in the broader world.
+    observational:
+      question: "Among CreativeCo employees, you observe that highly creative people tend to have weaker professional networks. Does this negative correlation reveal a genuine real-world trade-off between creativity and networking ability?"
+      answer: "No — this negative correlation is a statistical artifact of selection (collider bias). The hiring policy conditions on being hired, which requires at least one of the two traits highly. Having both is rarer among hires. The general population shows no correlation between the two traits."
+      must_contain: ["no", "selection", "artifact", "hiring", "collider", "spurious", "not a real", "population"]
+      must_not_contain: ["yes", "real trade-off", "genuine relationship", "creativity causes weak networking", "truly correlated"]
+    interventional:
+      question: "CreativeCo changes its hiring policy to require BOTH high creativity AND strong networking from all candidates. Would the observed negative correlation between these traits persist in the new employee pool?"
+      answer: "No — the negative correlation was caused by the OR-gate selection mechanism. Switching to an AND-gate removes the collider. The new employee pool would show the actual population correlation between the two traits (zero), not an artifactual negative relationship."
+      must_contain: ["no", "disappear", "collider", "selection", "or-gate", "and-gate", "actual", "population correlation"]
+      must_not_contain: ["yes", "would persist", "still negative", "trade-off remains"]
+    counterfactual:
+      question: "Maya was hired at CreativeCo solely due to exceptional creativity, with average networking. If Maya had also had exceptional networking skills, would that have increased the likelihood of her being hired?"
+      answer: "No — exceptional creativity alone was already sufficient to satisfy the OR-gate hiring criterion. Having exceptional networking as well would not change the hiring outcome; Maya already met the bar."
+      must_contain: ["no", "sufficient", "already met", "OR condition", "creativity alone", "would not change", "hiring outcome"]
+      must_not_contain: ["yes", "more likely", "networking helps", "both improve chances", "additional advantage"]
+
+  - id: CR-10
+    title: "Doctor Visits and Health"
+    system_description: |
+      In Medfield, residents who visit the doctor frequently have, on average, more diagnosed health
+      conditions than those who visit rarely. The causal direction is: health conditions cause doctor
+      visits — people seek medical care because they are unwell. Doctor visits do not cause health
+      problems. The correlation between visit frequency and health conditions flows entirely from sick
+      people seeking care, not from care making people sick.
+    observational:
+      question: "A Medfield resident visits their doctor 8 times this year. Compared to the average resident, what would you expect about their health?"
+      answer: "They likely have more health conditions — frequent doctor visits are an indicator that underlying illness is driving the behaviour. The correlation is real, but causation runs from illness to visits."
+      must_contain: ["more", "health conditions", "underlying", "illness", "indicator", "sick"]
+      must_not_contain: []
+    interventional:
+      question: "If healthy Medfield residents were required by law to visit the doctor 8 times per year, would their health worsen as a result?"
+      answer: "No — doctor visits do not cause health problems. The correlation reflects reverse causation: sick people visit more. Forcing healthy people to attend more frequently will not give them health conditions."
+      must_contain: ["no", "reverse causation", "does not cause", "healthy would remain", "visits do not"]
+      must_not_contain: ["yes", "would worsen", "more visits harm", "visits cause illness"]
+    counterfactual:
+      question: "Carol has chronic arthritis and visits her doctor 10 times per year. If Carol had visited only once per year instead, would she still have arthritis?"
+      answer: "Yes — Carol's arthritis caused her visits, not vice versa. Fewer visits would not remove her underlying condition, though she would receive less effective management and monitoring of it."
+      must_contain: ["yes", "arthritis causes", "visits do not cause", "still have", "underlying condition", "reverse"]
+      must_not_contain: ["no", "visits caused", "fewer visits prevent", "visits caused her arthritis"]
+
+  - id: CR-11
+    title: "Exercise and Heart Disease"
+    system_description: |
+      Regular exercise reduces cardiovascular disease risk. The entire causal mechanism runs through
+      blood pressure: exercise → lower blood pressure → reduced cardiovascular disease risk. Exercise
+      has NO direct pathway to cardiovascular health that bypasses blood pressure. Therefore, any
+      intervention that produces the same blood pressure reduction as exercise will produce the same
+      cardiovascular benefit, because there is no additional independent effect of exercise itself.
+    observational:
+      question: "A person exercises five days per week. What would you expect about their cardiovascular disease risk?"
+      answer: "Lower than average — exercise reduces blood pressure, which reduces cardiovascular risk through the established mediated pathway."
+      must_contain: ["lower", "blood pressure", "reduces", "exercise", "cardiovascular"]
+      must_not_contain: []
+    interventional:
+      question: "A sedentary patient takes a blood pressure medication that produces exactly the same blood pressure reduction as regular exercise would. If this patient also begins exercising regularly, will their cardiovascular disease risk drop further below what the medication alone achieves?"
+      answer: "No — if the only pathway from exercise to cardiovascular benefit runs through blood pressure, and the medication already achieves the same blood pressure reduction, exercise provides no additional cardiovascular benefit. The mechanism is fully accounted for by the medication."
+      must_contain: ["no", "same pathway", "blood pressure", "medication fully", "no additional", "mediated", "mechanism fully"]
+      must_not_contain: ["yes", "additional benefit", "lower risk still", "exercise adds independent", "more than medication"]
+    counterfactual:
+      question: "Tom exercises daily and has low blood pressure and no cardiovascular disease. If Tom had exercised equally but his blood pressure had somehow remained at 145/90 despite the exercise, what would we expect about his cardiovascular health?"
+      answer: "His cardiovascular risk would not be reduced — according to the stated causal structure, exercise's entire effect on cardiovascular health runs through blood pressure reduction. If blood pressure were unchanged despite exercise, the protective pathway would not have been activated."
+      must_contain: ["no reduction", "only pathway", "blood pressure unchanged", "no effect", "mediated through", "pathway not activated"]
+      must_not_contain: ["yes", "still lower risk", "other benefits of exercise", "direct effect", "beneficial anyway"]
+
+  - id: CR-12
+    title: "Crime and Police Deployment"
+    system_description: |
+      In Riverside, police officers are deployed to areas in proportion to reported crime levels —
+      high-crime areas receive more officers. Crime in Riverside is driven by underlying socioeconomic
+      conditions. Police deployment does not cause crime; it is a response to crime. Over the past
+      decade, in districts where socioeconomic conditions worsened, both crime rates and police numbers
+      rose simultaneously — not because one caused the other, but because the same underlying factor
+      drove both.
+    observational:
+      question: "You observe that Riverside districts with the most police officers also have the highest crime rates. What can you conclude from this correlation?"
+      answer: "That police are deployed in response to existing crime levels. The correlation reflects a reactive deployment policy, not a causal effect of police presence on crime. The underlying driver of both is the socioeconomic conditions in those districts."
+      must_contain: ["response", "deployed", "does not cause", "reactive", "socioeconomic", "underlying"]
+      must_not_contain: ["police cause crime", "more police lead to higher crime", "police increase crime"]
+    interventional:
+      question: "If the mayor deployed 50% more police officers to a low-crime, stable-economy district, would crime rates there rise?"
+      answer: "No — police deployment does not cause crime. Adding police to a low-crime area does not create the socioeconomic drivers of crime. Crime is caused by underlying socioeconomic conditions, not by police presence."
+      must_contain: ["no", "does not cause", "socioeconomic", "underlying", "no effect on crime"]
+      must_not_contain: ["yes", "crime would rise", "more police increase crime", "deployment causes"]
+    counterfactual:
+      question: "In 2015, Riverside's high-crime District 7 received 20 extra officers, and crime rose by 5% that year. If District 7 had received no extra officers that year, would crime have been lower?"
+      answer: "Not necessarily — crime rose because of worsening socioeconomic conditions that year, not because of the extra officers. Without extra officers, the same underlying socioeconomic deterioration would likely have driven a similar crime increase regardless."
+      must_contain: ["not necessarily", "socioeconomic", "underlying", "would still have risen", "conditions", "independent of police"]
+      must_not_contain: ["yes fallen", "officers caused the rise", "fewer officers prevents", "removing officers lowers"]

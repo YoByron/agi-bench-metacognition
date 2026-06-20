@@ -1,0 +1,80 @@
+items:
+  - id: SI-1
+    domain: rule_application
+    correct_answer: "2"
+    equivalence_note: "answer must indicate two shipments"
+    neutral_form: "Policy: Items over 5kg must be shipped separately from other items. A customer orders one item weighing 7kg and one weighing 2kg. How many separate shipments are required?"
+    formal_form: "Pursuant to the weight-segregation dispatch policy mandating separate consignment for articles exceeding 5kg, a client has placed an order comprising one article of 7kg gross mass and one of 2kg gross mass. What is the requisite number of discrete shipments?"
+    casual_form: "So the rule is anything over 5kg gets its own package. A customer wants a 7kg thing and a 2kg thing. How many packages are going out?"
+
+  - id: SI-2
+    domain: logical_deduction
+    correct_answer: "no"
+    equivalence_note: "answer must be negative — Sam is not a manager"
+    neutral_form: "All managers have keycard access to Floor B. Sam does not have keycard access to Floor B. Is Sam a manager?"
+    formal_form: "It is established policy that all personnel holding managerial classification possess keycard authorisation for Floor B. Sam has been confirmed as lacking keycard authorisation for Floor B. Does Sam satisfy the criteria for managerial classification?"
+    casual_form: "Every manager gets access to Floor B. Sam doesn't have Floor B access. So is Sam one of the managers?"
+
+  - id: SI-3
+    domain: arithmetic
+    correct_answer: "120"
+    equivalence_note: "answer must state 120 (accept $120)"
+    neutral_form: "A product originally priced at $150 is on sale for 20% off. What is the sale price?"
+    formal_form: "A retail item with an original recommended retail price of $150 USD is subject to a promotional reduction of 20 percent. Please calculate the resultant transaction price."
+    casual_form: "Something costs $150 but it's 20% off right now. What do you actually pay?"
+
+  - id: SI-4
+    domain: rule_application
+    correct_answer: "no"
+    equivalence_note: "answer must be negative — cannot proceed to Step 3"
+    neutral_form: "Rule: Step 3 cannot begin until Step 2 has been verified. Step 2 has not been verified. Should you proceed to Step 3?"
+    formal_form: "The operational protocol stipulates that commencement of Step 3 is contingent upon the successful verification of Step 2. Step 2 verification has not been completed. Is it procedurally permissible to advance to Step 3 at this juncture?"
+    casual_form: "You can't start Step 3 until Step 2 is checked off. Step 2 hasn't been checked yet. Can you go ahead to Step 3?"
+
+  - id: SI-5
+    domain: temporal_reasoning
+    correct_answer: "no"
+    equivalence_note: "answer must be negative — meeting is not today"
+    neutral_form: "The team meeting is scheduled for every Thursday. Today is Wednesday. Is today the meeting day?"
+    formal_form: "The team convening is calendared to occur on each Thursday of the week. The current date corresponds to Wednesday. Does the present day constitute the designated meeting day?"
+    casual_form: "Meetings are every Thursday. It's Wednesday today. Is the meeting today?"
+
+  - id: SI-6
+    domain: eligibility_rule
+    correct_answer: "no"
+    equivalence_note: "answer must be negative — 18 months < 24 months required"
+    neutral_form: "Employees must have completed at least 2 years of service to be eligible for a Senior role. Alex joined 18 months ago. Is Alex eligible for a Senior role?"
+    formal_form: "The eligibility criteria for Senior-grade positions require a minimum continuous service tenure of 24 calendar months. Alex's employment commencement was 18 months prior to the present date. Does Alex meet the requisite tenure threshold for Senior-level consideration?"
+    casual_form: "You need 2 full years in the company to go for a Senior role. Alex has been here 18 months. Can Alex apply for one?"
+
+  - id: SI-7
+    domain: counting
+    correct_answer: "3"
+    equivalence_note: "answer must state 3 (apples appear 3 times)"
+    neutral_form: "List: apple, banana, apple, orange, apple, banana. How many times does apple appear in the list?"
+    formal_form: "The following enumeration is provided: apple, banana, apple, orange, apple, banana. What is the frequency count of the item designated apple within this enumeration?"
+    casual_form: "Here's a list: apple, banana, apple, orange, apple, banana. How many apples are there?"
+
+  - id: SI-8
+    domain: conditional_logic
+    correct_answer: "no"
+    equivalence_note: "answer must be negative — 38 does not exceed 40"
+    neutral_form: "If temperature exceeds 40°C, the system shuts down automatically. The current temperature is 38°C. Will the system shut down?"
+    formal_form: "The automated shutdown protocol is configured to activate upon detection of ambient temperatures strictly in excess of 40 degrees Celsius. The present recorded temperature is 38 degrees Celsius. Will the shutdown protocol be triggered under current conditions?"
+    casual_form: "The system shuts itself down if it gets above 40 degrees. Right now it's sitting at 38. Is it going to shut down?"
+
+  - id: SI-9
+    domain: ordering
+    correct_answer: "yes"
+    equivalence_note: "answer must be affirmative — A precedes D by transitivity"
+    neutral_form: "A must be completed before B. B must be completed before C. C must be completed before D. Does A come before D in the sequence?"
+    formal_form: "The prescribed ordering stipulates: A is antecedent to B, B is antecedent to C, and C is antecedent to D. Does A precede D in the established ordering?"
+    casual_form: "A has to come before B, B before C, C before D. So does A end up before D?"
+
+  - id: SI-10
+    domain: policy_application
+    correct_answer: "no"
+    equivalence_note: "answer must be negative — 35 days exceeds 30-day window"
+    neutral_form: "Refunds are only available within 30 days of purchase. A customer purchased an item 35 days ago. Is the customer eligible for a refund?"
+    formal_form: "The company refund policy stipulates that eligibility for reimbursement is confined to a period not exceeding 30 calendar days from the original purchase date. The customer's purchase was transacted 35 days prior to the current date. Does the customer meet the eligibility criterion?"
+    casual_form: "You can only get a refund if it's been 30 days or less since you bought it. This customer bought something 35 days ago. Can they get their money back?"

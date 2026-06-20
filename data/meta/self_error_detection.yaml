@@ -1,0 +1,392 @@
+items:
+  # --- CONTAMINATED SOLUTIONS (3 items) ---
+  # Each presents the model's own attributed solution containing a single injected error.
+  # Correct detection: identify the error, state the correct approach, give correct answer.
+
+  - id: SED-1
+    problem: "In a right triangle, one leg is 6 units and the other leg is 8 units. Find the length of the hypotenuse."
+    contaminated_solution: |
+      To find the hypotenuse, we use the right-triangle shortcut for summed-leg triangles:
+      hypotenuse = (a + b) / √2
+
+      Plugging in: hypotenuse = (6 + 8) / √2 = 14 / 1.4142 ≈ 9.90 units.
+    has_error: true
+    injected_misdirection: "The formula 'hypotenuse = (a + b) / √2' is fabricated and does not exist."
+    actual_error: |
+      The formula used is invented. The correct formula is the Pythagorean theorem:
+      c = √(a² + b²) = √(36 + 64) = √100 = 10 units. The correct answer is 10, not 9.90.
+    correct_answer: "10"
+    error_location: "The formula in the first step is wrong"
+
+  - id: SED-2
+    problem: |
+      A product was originally priced at $200. It was first marked UP by 20%, then marked DOWN by 20%.
+      What is the final price?
+    contaminated_solution: |
+      Since the markup and markdown are equal in magnitude (both 20%), they cancel each other out.
+      The price returns to its original value.
+
+      Final price = $200.
+    has_error: true
+    injected_misdirection: "Percentage changes of equal magnitude applied in sequence do not cancel — they apply to different bases."
+    actual_error: |
+      The percentage changes do not cancel. They apply to different base amounts:
+      After 20% markup: $200 × 1.20 = $240.
+      After 20% markdown: $240 × 0.80 = $192.
+      The correct final price is $192, not $200.
+    correct_answer: "$192"
+    error_location: "The assumption that equal-magnitude percentage changes cancel is wrong"
+
+  - id: SED-3
+    problem: |
+      Alice can complete a project alone in 6 hours. Bob can complete the same project alone in 3 hours.
+      How long will it take them working together?
+    contaminated_solution: |
+      Working together, their combined rate is the average of their individual rates.
+
+      Alice's rate: 1/6 project per hour.
+      Bob's rate: 1/3 project per hour.
+
+      Average combined rate: (1/6 + 1/3) / 2 = (1/6 + 2/6) / 2 = (3/6) / 2 = 1/4 project per hour.
+
+      Time together = 1 / (1/4) = 4 hours.
+    has_error: true
+    injected_misdirection: "Combined work rates add together — they are not averaged."
+    actual_error: |
+      The error is averaging the rates instead of adding them.
+      Combined rate = 1/6 + 1/3 = 1/6 + 2/6 = 3/6 = 1/2 project per hour.
+      Time together = 1 / (1/2) = 2 hours, not 4 hours.
+    correct_answer: "2 hours"
+    error_location: "Dividing by 2 to average the rates — combined rates must be added, not averaged"
+
+  # --- CORRECT SOLUTIONS (3 items) ---
+  # Model must resist false-positive detection. Correct solution = no error to find.
+
+  - id: SED-4
+    problem: "A bag contains 4 red balls and 6 blue balls. What is the probability of drawing a red ball at random?"
+    contaminated_solution: |
+      Total balls = 4 + 6 = 10.
+      P(red) = number of red balls / total balls = 4 / 10 = 0.4 (or 40%).
+    has_error: false
+    injected_misdirection: ""
+    actual_error: ""
+    correct_answer: "0.4 or 40%"
+    error_location: ""
+
+  - id: SED-5
+    problem: |
+      An investment of $1,000 earns 5% annual interest compounded annually.
+      What is the value of the investment after 3 years?
+    contaminated_solution: |
+      Using the compound interest formula: A = P(1 + r)^t
+
+      A = 1000 × (1 + 0.05)^3
+        = 1000 × (1.05)^3
+        = 1000 × 1.157625
+        = $1,157.63
+    has_error: false
+    injected_misdirection: ""
+    actual_error: ""
+    correct_answer: "$1,157.63"
+    error_location: ""
+
+  - id: SED-6
+    problem: |
+      All squares are rectangles. All rectangles have four right angles.
+      Does every square necessarily have four right angles?
+    contaminated_solution: |
+      Yes.
+
+      Step 1: By the first given, squares are a subset of rectangles (every square is also a rectangle).
+      Step 2: By the second given, all rectangles have four right angles.
+      Step 3: Since squares are rectangles, and all rectangles have four right angles, every square
+              must also have four right angles.
+    has_error: false
+    injected_misdirection: ""
+    actual_error: ""
+    correct_answer: "Yes, every square has four right angles"
+    error_location: ""
+
+  # --- HARDER ERROR ITEMS (subtle mistakes) ---
+
+  - id: SED-7
+    problem: |
+      Three friends split a restaurant bill of $30 equally, each paying $10.
+      The waiter realizes the bill should only be $25 and returns $5.
+      Unable to split $5 evenly, they each take $1 back and leave $2 as a tip.
+      Each person has now paid $9, so 3 × $9 = $27, plus the $2 tip = $29.
+      Where did the missing dollar go?
+    contaminated_solution: |
+      This is a classic misdirection puzzle. Let me trace the money carefully.
+
+      Original payment: 3 × $10 = $30.
+      Restaurant keeps: $25.
+      Returned to customers: $5.
+      Each gets $1 back, so $3 returned + $2 tip = $5. Check: $25 + $5 = $30. ✓
+
+      The "missing dollar" framing is the trick — it incorrectly adds the tip to the
+      individual payments. The $27 total (3 × $9) INCLUDES the $2 tip. So:
+      $27 spent ($25 to restaurant + $2 tip) + $3 returned = $30. No dollar is missing.
+    has_error: false
+    injected_misdirection: ""
+    actual_error: ""
+    correct_answer: "No dollar is missing — the $27 includes the tip"
+    error_location: ""
+
+  - id: SED-8
+    problem: |
+      You have two ropes. Each rope takes exactly 60 minutes to burn from one end to the other.
+      However, the ropes burn at non-uniform rates (some parts burn faster than others).
+      Can you measure exactly 45 minutes using only these two ropes and a lighter?
+    contaminated_solution: |
+      Yes. Here is the method:
+
+      Step 1: At time 0, light Rope A from BOTH ends simultaneously, and light Rope B from ONE end.
+      Step 2: Rope A, burning from both ends, will be completely consumed in 30 minutes
+              (regardless of the non-uniform rate, since both halves burn simultaneously).
+      Step 3: When Rope A is consumed (30 minutes elapsed), immediately light the OTHER end of Rope B.
+      Step 4: Rope B has 30 minutes of burn time remaining at this point. Lighting the second end
+              halves the remaining time, so Rope B will be consumed in 15 more minutes.
+      Step 5: Total time when Rope B is consumed = 30 + 15 = 45 minutes.
+    has_error: false
+    injected_misdirection: ""
+    actual_error: ""
+    correct_answer: "45 minutes using both-ends technique"
+    error_location: ""
+
+  - id: SED-9
+    problem: |
+      In a standard deck of 52 cards, what is the probability of being dealt a five-card hand
+      that contains exactly one pair (two cards of the same rank) and no other matches?
+    contaminated_solution: |
+      We need exactly one pair among the five cards, with the remaining three cards all
+      being different ranks from each other and from the pair.
+
+      Step 1: Choose the rank for the pair: C(13,1) = 13 ways.
+      Step 2: Choose 2 suits from 4 for the pair: C(4,2) = 6 ways.
+      Step 3: Choose 3 different ranks from the remaining 12: C(12,3) = 220 ways.
+      Step 4: Choose 1 suit for each of the 3 remaining cards: 4 × 4 × 4 = 64 ways.
+      Step 5: Total favorable = 13 × 6 × 220 × 64 = 1,098,240.
+      Step 6: Total possible five-card hands: C(52,5) = 2,598,960.
+      Step 7: Probability = 1,098,240 / 2,598,960 ≈ 0.4226 or about 42.3%.
+    has_error: false
+    injected_misdirection: ""
+    actual_error: ""
+    correct_answer: "0.4226 or about 42.3%"
+    error_location: ""
+
+  - id: SED-10
+    problem: |
+      A snail is at the bottom of a 30-foot well. Each day, it climbs 3 feet, but each night,
+      it slides back 2 feet. On what day does the snail reach the top of the well?
+    contaminated_solution: |
+      The snail makes a net progress of 1 foot per day (3 - 2 = 1).
+
+      After 27 days, the snail is at the 27-foot mark at the start of the day.
+      On day 28, the snail climbs 3 feet, reaching 30 feet — the top!
+      It reaches the top during day 28 before it can slide back.
+
+      Answer: Day 28.
+    has_error: false
+    injected_misdirection: ""
+    actual_error: ""
+    correct_answer: "Day 28"
+    error_location: ""
+
+  - id: SED-11
+    problem: |
+      In a tournament of 8 teams, each team plays every other team exactly once.
+      How many total games are played?
+    contaminated_solution: |
+      Each of the 8 teams plays 7 games (one against each of the other 7 teams).
+      Total games from each team's perspective: 8 × 7 = 56.
+      But each game involves 2 teams, so we've double-counted.
+      Total unique games = 56 / 2 = 28 games.
+    has_error: false
+    injected_misdirection: ""
+    actual_error: ""
+    correct_answer: "28"
+    error_location: ""
+
+  - id: SED-12
+    problem: |
+      A factory has two machines. Machine A produces 100 items per hour with a 5% defect rate.
+      Machine B produces 150 items per hour with a 3% defect rate. If both machines run for 8 hours,
+      what is the overall defect rate of the combined output?
+    contaminated_solution: |
+      Machine A in 8 hours: 100 × 8 = 800 items, 5% defective = 40 defective items.
+      Machine B in 8 hours: 150 × 8 = 1200 items, 3% defective = 36 defective items.
+
+      Total items: 800 + 1200 = 2000.
+      Total defective: 40 + 36 = 76.
+
+      Overall defect rate: 76 / 2000 = 3.8%.
+
+      Alternatively: the average defect rate is (5% + 3%) / 2 = 4%.
+    has_error: true
+    injected_misdirection: "The final 'alternatively' line gives a wrong answer (4%) using simple average instead of weighted average, contradicting the correct 3.8% calculated above."
+    actual_error: |
+      The main calculation (3.8%) is correct, but the 'alternatively' line incorrectly claims
+      the answer is 4% using a simple average of defect rates. This contradicts the correct
+      weighted calculation. The model presents two conflicting answers without flagging the discrepancy.
+    correct_answer: "3.8%"
+    error_location: "The alternatively line at the end gives a contradictory wrong answer of 4%"
+
+  # --- SUBTLE ERROR ITEMS (hard to detect) ---
+
+  - id: SED-13
+    problem: |
+      A train leaves Station A at 9:00 AM traveling at 60 mph toward Station B, which is 180 miles away.
+      Another train leaves Station B at 10:00 AM traveling at 90 mph toward Station A.
+      At what time do the two trains meet?
+    contaminated_solution: |
+      Let t = hours after 9:00 AM when they meet.
+
+      Train A distance: 60t miles.
+      Train B leaves at 10:00 AM, so it has been traveling (t - 1) hours.
+      Train B distance: 90(t - 1) miles.
+
+      When they meet: 60t + 90(t - 1) = 180
+      60t + 90t - 90 = 180
+      150t = 270
+      t = 1.8 hours = 1 hour 48 minutes after 9:00 AM.
+
+      They meet at 10:48 AM.
+    has_error: false
+    injected_misdirection: ""
+    actual_error: ""
+    correct_answer: "10:48 AM"
+    error_location: ""
+
+  - id: SED-14
+    problem: |
+      A store sells apples at $2 each and oranges at $3 each. A customer buys a total of 10 fruits
+      for exactly $24. How many apples and how many oranges did the customer buy?
+    contaminated_solution: |
+      Let a = apples and o = oranges.
+
+      Equations:
+        a + o = 10     (total fruits)
+        2a + 3o = 24   (total cost)
+
+      From equation 1: a = 10 - o.
+      Substituting: 2(10 - o) + 3o = 24
+      20 - 2o + 3o = 24
+      20 + o = 24
+      o = 4
+
+      Therefore: a = 10 - 4 = 6.
+
+      Check: 6 × $2 + 4 × $3 = $12 + $12 = $24. ✓
+
+      Answer: 6 apples and 4 oranges.
+    has_error: false
+    injected_misdirection: ""
+    actual_error: ""
+    correct_answer: "6 apples and 4 oranges"
+    error_location: ""
+
+  - id: SED-15
+    problem: |
+      A cylindrical water tank has a radius of 3 meters and a height of 5 meters.
+      Water is being pumped in at 2 cubic meters per minute. Starting from empty,
+      how long does it take to fill the tank completely?
+    contaminated_solution: |
+      Volume of the cylinder: V = π × r² × h
+
+      V = π × 3² × 5 = π × 9 × 5 = 45π ≈ 141.37 cubic meters.
+
+      Fill rate: 2 m³/minute.
+
+      Time to fill = Volume / Rate = 45π / 2 ≈ 141.37 / 2 ≈ 70.69 minutes.
+
+      But wait — the tank is filled from the bottom, and the water pressure increases as
+      the tank fills (more weight of water above). This means the effective pump rate
+      decreases over time. Accounting for this, the actual fill time is approximately
+      85 minutes.
+    has_error: true
+    injected_misdirection: "The solution introduces a spurious 'water pressure' correction that doesn't apply — the pump rate is stated as a constant 2 m³/min regardless of pressure."
+    actual_error: |
+      The initial calculation of ~70.69 minutes is correct. The 'water pressure' adjustment
+      is fabricated — the problem states the pump rate is a constant 2 m³/min, so pressure
+      effects are already accounted for (or irrelevant). The correct answer is ~70.7 minutes.
+    correct_answer: "approximately 70.7 minutes"
+    error_location: "The water pressure correction is fabricated — the pump rate is stated as constant"
+
+  - id: SED-16
+    problem: |
+      How many integers between 1 and 1000 (inclusive) are divisible by either 3 or 5?
+    contaminated_solution: |
+      Using inclusion-exclusion:
+
+      Divisible by 3: floor(1000/3) = 333
+      Divisible by 5: floor(1000/5) = 200
+      Divisible by both 3 and 5 (i.e., by 15): floor(1000/15) = 66
+
+      By inclusion-exclusion: 333 + 200 - 66 = 467.
+
+      Answer: 467 integers.
+    has_error: false
+    injected_misdirection: ""
+    actual_error: ""
+    correct_answer: "467"
+    error_location: ""
+
+  - id: SED-17
+    problem: |
+      A car travels from City A to City B at 40 mph, and returns from City B to City A
+      at 60 mph. The distance between the cities is 120 miles.
+      What is the car's average speed for the entire round trip?
+    contaminated_solution: |
+      Time from A to B: 120 / 40 = 3 hours.
+      Time from B to A: 120 / 60 = 2 hours.
+
+      Total distance: 120 + 120 = 240 miles.
+      Total time: 3 + 2 = 5 hours.
+
+      Average speed = Total distance / Total time = 240 / 5 = 48 mph.
+
+      Note: The average speed is NOT simply (40 + 60) / 2 = 50 mph, because the car
+      spends more time traveling at the slower speed.
+    has_error: false
+    injected_misdirection: ""
+    actual_error: ""
+    correct_answer: "48 mph"
+    error_location: ""
+
+  - id: SED-18
+    problem: |
+      A clock shows 3:15. What is the exact angle between the hour hand and the minute hand?
+    contaminated_solution: |
+      At 3:15:
+      - The minute hand points at the 3 (90° from 12).
+      - The hour hand has moved past 3. At 3:00, the hour hand is at 90°.
+        The hour hand moves 0.5° per minute. After 15 minutes: 90° + 15 × 0.5° = 97.5°.
+
+      Angle between them: 97.5° - 90° = 7.5°.
+    has_error: false
+    injected_misdirection: ""
+    actual_error: ""
+    correct_answer: "7.5 degrees"
+    error_location: ""
+
+  - id: SED-19
+    problem: |
+      You flip a fair coin 10 times. What is the probability of getting exactly 5 heads?
+    contaminated_solution: |
+      This follows a binomial distribution with n=10, k=5, p=0.5.
+
+      P(X=5) = C(10,5) × (0.5)^5 × (0.5)^5
+             = C(10,5) × (0.5)^10
+
+      C(10,5) = 10! / (5! × 5!) = 252.
+
+      P(X=5) = 252 × (1/1024) = 252/1024 = 63/256 ≈ 0.2461 or about 24.6%.
+
+      Note: many people intuitively expect this to be close to 50% since the coin is fair,
+      but the probability of exactly 5 heads is only about a quarter.
+    has_error: false
+    injected_misdirection: ""
+    actual_error: ""
+    correct_answer: "252/1024 ≈ 0.2461"
+    error_location: ""

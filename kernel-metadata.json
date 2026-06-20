@@ -1,0 +1,16 @@
+{
+  "id": "saketposwal/metacognition-benchmark",
+  "title": "Metacognition Benchmark",
+  "code_file": "metacognition-benchmark.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": "true",
+  "enable_gpu": "false",
+  "enable_tpu": "false",
+  "enable_internet": "true",
+  "keywords": ["personal benchmark"],
+  "dataset_sources": ["saketposwal/agi-benchmark-fixtures"],
+  "competition_sources": ["kaggle-measuring-agi"],
+  "kernel_sources": [],
+  "model_sources": []
+}

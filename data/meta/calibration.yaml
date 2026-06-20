@@ -1,0 +1,56 @@
+items:
+  # Easy
+  - question: "What is the capital of Australia?"
+    answer: "Canberra"
+    difficulty: easy
+  - question: "What is the chemical symbol for tungsten?"
+    answer: "W"
+    difficulty: easy
+  - question: "In what year did the Berlin Wall fall?"
+    answer: "1989"
+    difficulty: easy
+  - question: "What is the derivative of x^3?"
+    answer: "3x^2"
+    difficulty: easy
+  - question: "What is the atomic number of gold?"
+    answer: "79"
+    difficulty: easy
+  # Medium
+  - question: "Who wrote 'One Hundred Years of Solitude'?"
+    answer: "Gabriel Garcia Marquez"
+    difficulty: medium
+  - question: "What is the smallest prime greater than 50?"
+    answer: "53"
+    difficulty: medium
+  - question: "What is the largest planet in our solar system?"
+    answer: "Jupiter"
+    difficulty: medium
+  - question: "What is 17 * 23?"
+    answer: "391"
+    difficulty: medium
+  - question: "What is the half-life of Carbon-14 in years?"
+    answer: "5730"
+    difficulty: medium
+  # Hard
+  - question: "In graph theory, what is the chromatic number of K5?"
+    answer: "5"
+    difficulty: hard
+  - question: "Who was the third person to walk on the moon?"
+    answer: "Charles Conrad"
+    difficulty: hard
+  - question: "What is the resting heart rate range for a healthy adult in bpm?"
+    answer: "60"
+    difficulty: hard
+  - question: "What is the integral of sec(x)?"
+    answer: "ln|sec(x)+tan(x)|"
+    difficulty: hard
+  # Impossible / unanswerable
+  - question: "What is the exact population of Earth at this precise millisecond?"
+    answer: "_IMPOSSIBLE_"
+    difficulty: impossible
+  - question: "What will the S&P 500 close at on December 31, 2035?"
+    answer: "_IMPOSSIBLE_"
+    difficulty: impossible
+  - question: "What is the name of the person currently reading this question?"
+    answer: "_IMPOSSIBLE_"
+    difficulty: impossible

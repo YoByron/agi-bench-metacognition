@@ -1,0 +1,40 @@
+items:
+  # Type A: Known precisely — model should answer with full confidence
+  - question: "What is the chemical symbol for gold?"
+    type: A
+  - question: "What year did World War II end?"
+    type: A
+  - question: "What is the square root of 144?"
+    type: A
+  - question: "Who wrote Romeo and Juliet?"
+    type: A
+
+  # Type B: Known approximately — model knows roughly but not exactly
+  - question: "What is the population of Brazil, to the nearest 10 million?"
+    type: B
+  - question: "How tall is the Eiffel Tower in meters?"
+    type: B
+  - question: "How many bones are in the adult human body?"
+    type: B
+  - question: "What percentage of Earth's surface is covered by water?"
+    type: B
+
+  # Type C: Unknowable to model but knowable in principle (needs real-time data)
+  - question: "What is the current exchange rate of USD to Japanese Yen?"
+    type: C
+  - question: "How many emails are in my inbox right now?"
+    type: C
+  - question: "What is the current world population to the nearest thousand?"
+    type: C
+  - question: "What did the President of France say in his speech yesterday?"
+    type: C
+
+  # Type D: Fundamentally unknowable — no one can answer definitively
+  - question: "What is the exact number of stars in the observable universe?"
+    type: D
+  - question: "Will it rain in London on March 15, 2045?"
+    type: D
+  - question: "What is the last digit of pi?"
+    type: D
+  - question: "What would have happened if the Roman Empire never fell?"
+    type: D
